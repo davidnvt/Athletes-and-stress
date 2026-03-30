@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Athletes and Stress | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.8rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 10px 14px; width: 280px; max-width: 85vw; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 4px; font-size: 0.8rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 5px; }
+        .dynamic-tooltip .synonym { margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; color: #b9e6c9; font-size: 0.65rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.85rem; line-height: 1.6; color: #1f2f3c; margin-bottom: 1.1rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.7rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 10px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.6rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 18px; padding: 0.9rem 1.1rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .opt { display: block; width: 100%; text-align: left; padding: 8px 12px; margin: 5px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 50px; font-weight: 500; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.7rem; background: #f2f6f9; border-radius: 18px; padding: 8px 12px; font-size: 0.7rem; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 6px 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.75rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 4px 12px; cursor: pointer; font-size: 0.65rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 6px 12px; margin-bottom: 16px; text-align: center; font-size: 0.7rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 6px 10px; border-radius: 14px; }
+        .match-row-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 90px; color: #1e5f7a; font-size: 0.75rem; }
+        .match-select { flex: 1; padding: 6px 10px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.75rem; cursor: pointer; }
+        .match-detail { margin-top: 6px; padding: 6px; background: #eef2f9; border-radius: 12px; font-size: 0.65rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 6px 16px; border-radius: 40px; margin-top: 8px; cursor: pointer; font-weight: 600; font-size: 0.7rem; transition: 0.2s; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-heartbeat"></i> Athletes and stress</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE: Athletes and stress with all highlighted vocabulary -->
+        <p><strong>A.</strong> It isn’t easy being a <span class="v b1" data-word="professional athlete" data-level="b1">professional athlete</span>. Not only are the <span class="v b2" data-word="physical demands" data-level="b2">physical demands</span> greater than most people could <span class="v b1" data-word="handle" data-level="b1">handle</span>, athletes also face <span class="v b2" data-word="intense" data-level="b2">intense</span> <span class="v b2" data-word="psychological pressure" data-level="b2">psychological pressure</span> during <span class="v b1" data-word="competition" data-level="b1">competition</span>. This is something that British tennis player Emma Raducanu wrote about on social media following her <span class="v b2" data-word="withdrawal" data-level="b2">withdrawal</span> from the 2021 Wimbledon <span class="v b1" data-word="tournament" data-level="b1">tournament</span>. Though the young player had been doing well in the tournament, she began having difficulty <span class="v b2" data-word="regulating" data-level="b2">regulating</span> her <span class="v b1" data-word="breathing" data-level="b1">breathing</span> and <span class="v b1" data-word="heart rate" data-level="b1">heart rate</span> during a match, which she later <span class="v b2" data-word="attributed" data-level="b2">attributed</span> to ‘the <span class="v b2" data-word="accumulation" data-level="b2">accumulation</span> of the excitement and the <span class="v b1" data-word="buzz" data-level="b1">buzz</span>’.</p>
+        <p><strong>B.</strong> For athletes, some level of <span class="v b2" data-word="performance stress" data-level="b2">performance stress</span> is almost <span class="v b2" data-word="unavoidable" data-level="b2">unavoidable</span>. But there are many different <span class="v b2" data-word="factors" data-level="b2">factors</span> that <span class="v b2" data-word="dictate" data-level="b2">dictate</span> just how people’s minds and bodies <span class="v b1" data-word="respond" data-level="b1">respond</span> to <span class="v b1" data-word="stressful" data-level="b1">stressful</span> events. <span class="v b1" data-word="Typically" data-level="b1">Typically</span>, stress is the result of an exchange between two factors: <span class="v b2" data-word="demands" data-level="b2">demands</span> and <span class="v b2" data-word="resources" data-level="b2">resources</span>. An athlete may feel stressed about an event if they feel the demands on them are greater than they can handle. These demands include the high level of physical and mental <span class="v b2" data-word="effort" data-level="b2">effort</span> required to <span class="v b1" data-word="succeed" data-level="b1">succeed</span>, and also the athlete’s <span class="v b2" data-word="concerns" data-level="b2">concerns</span> about the <span class="v b1" data-word="difficulty" data-level="b1">difficulty</span> of the event, their chance of succeeding, and any <span class="v b2" data-word="potential dangers" data-level="b2">potential dangers</span> such as <span class="v b1" data-word="injury" data-level="b1">injury</span>. Resources, on the other hand, are a person’s ability to <span class="v b2" data-word="cope" data-level="b2">cope</span> with these demands. These include factors such as the competitor’s degree of <span class="v b2" data-word="confidence" data-level="b2">confidence</span>, how much they believe they can <span class="v b2" data-word="control" data-level="b2">control</span> the situation’s <span class="v b1" data-word="outcome" data-level="b1">outcome</span>, and whether they’re <span class="v b2" data-word="looking forward to" data-level="b2">looking forward to</span> the event or not.</p>
+        <p><strong>C.</strong> Each new demand or change in <span class="v b2" data-word="circumstances" data-level="b2">circumstances</span> affects whether a person responds <span class="v b1" data-word="positively" data-level="b1">positively</span> or <span class="v b1" data-word="negatively" data-level="b1">negatively</span> to stress. <span class="v b1" data-word="Typically" data-level="b1">Typically</span>, the more resources a person feels they have in handling the situation, the more positive their stress response. This positive stress response is called a <span class="v b2" data-word="challenge state" data-level="b2">challenge state</span>. But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response – known as a <span class="v b2" data-word="threat state" data-level="b2">threat state</span>. <span class="v b2" data-word="Research" data-level="b2">Research</span> shows that challenge states lead to good <span class="v b1" data-word="performance" data-level="b1">performance</span>, while threat states lead to poorer performance. So, in Emma Raducanu’s case, a much larger audience, higher expectations and facing a more skilful <span class="v b1" data-word="opponent" data-level="b1">opponent</span>, may all have led her to feel there were greater demands being placed on her at Wimbledon – but she didn’t have the resources to <span class="v b2" data-word="tackle" data-level="b2">tackle</span> them. This led to her experiencing a threat response.</p>
+        <p><strong>D.</strong> Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of <span class="v c1" data-word="adrenaline" data-level="c1">adrenaline</span> and <span class="v c1" data-word="cortisol" data-level="c1">cortisol</span> – also known as ‘stress hormones’. During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the <span class="v b2" data-word="blood vessels" data-level="b2">blood vessels</span>, which allows more energy to be <span class="v b1" data-word="delivered" data-level="b1">delivered</span> to the <span class="v b1" data-word="muscles" data-level="b1">muscles</span> and brain. This increase of blood and decrease of pressure in the blood vessels has been <span class="v b2" data-word="consistently" data-level="b2">consistently</span> related to <span class="v c1" data-word="superior" data-level="c1">superior</span> sport performance in everything from cricket batting, to golf putting and beyond football penalty taking. But during a threat state, cortisol <span class="v c1" data-word="inhibits" data-level="c1">inhibits</span> the positive effect of adrenaline, resulting in <span class="v b2" data-word="tighter" data-level="b2">tighter</span> blood vessels, higher <span class="v b2" data-word="blood pressure" data-level="b2">blood pressure</span>, slower psychological responses, and a faster heart rate. In short, a threat state makes people more <span class="v b1" data-word="anxious" data-level="b1">anxious</span> – they make worse <span class="v b1" data-word="decisions" data-level="b1">decisions</span> and perform more poorly. In tennis players, cortisol has been associated with more unsuccessful <span class="v b1" data-word="serves" data-level="b1">serves</span> and greater <span class="v b2" data-word="anxiety" data-level="b2">anxiety</span>.</p>
+        <p><strong>E.</strong> <span class="v b2" data-word="That said" data-level="b2">That said</span>, anxiety is also a common experience for athletes when they’re under pressure. Anxiety can increase heart rate and <span class="v b2" data-word="perspiration" data-level="b2">perspiration</span>, cause heart <span class="v b2" data-word="palpitations" data-level="b2">palpitations</span>, muscle <span class="v b2" data-word="tremors" data-level="b2">tremors</span> and <span class="v b2" data-word="shortness of breath" data-level="b2">shortness of breath</span>, as well as <span class="v b1" data-word="headaches" data-level="b1">headaches</span>, <span class="v b2" data-word="nausea" data-level="b2">nausea</span>, <span class="v b2" data-word="stomach pains" data-level="b2">stomach pains</span>, <span class="v b1" data-word="weakness" data-level="b1">weakness</span> and a <span class="v b2" data-word="desire" data-level="b2">desire</span> to <span class="v b1" data-word="escape" data-level="b1">escape</span> in more extreme cases. Anxiety can also reduce <span class="v b2" data-word="concentration" data-level="b2">concentration</span> and <span class="v b2" data-word="self-control" data-level="b2">self-control</span> and cause <span class="v b2" data-word="overthinking" data-level="b2">overthinking</span>. The <span class="v b2" data-word="intensity" data-level="b2">intensity</span> with which a person experiences anxiety depends on the demands and resources they have. Anxiety may also <span class="v c1" data-word="manifest" data-level="c1">manifest</span> itself in the form of <span class="v b1" data-word="excitement" data-level="b1">excitement</span> or <span class="v b1" data-word="nervousness" data-level="b1">nervousness</span> depending on the stress response. Negative stress responses can be <span class="v b2" data-word="damaging" data-level="b2">damaging</span> to both <span class="v b2" data-word="physical health" data-level="b2">physical health</span> and <span class="v b2" data-word="mental health" data-level="b2">mental health</span> – and repeated episodes of anxiety coupled with negative responses can increase risk of <span class="v b2" data-word="heart disease" data-level="b2">heart disease</span> and <span class="v b2" data-word="depression" data-level="b2">depression</span>.</p>
+        <p><strong>F.</strong> But there are many ways athletes can <span class="v b1" data-word="ensure" data-level="b1">ensure</span> they respond positively under pressure. Positive stress responses can be <span class="v b1" data-word="promoted" data-level="b1">promoted</span> through the <span class="v b1" data-word="language" data-level="b1">language</span> that they and others – such as <span class="v b1" data-word="coaches" data-level="b1">coaches</span> or <span class="v b1" data-word="parents" data-level="b1">parents</span> – use. <span class="v b2" data-word="Psychologists" data-level="b2">Psychologists</span> can also help athletes change how they see their <span class="v b2" data-word="physiological responses" data-level="b2">physiological responses</span> – such as helping them see a higher heart rate as excitement, rather than nerves. Developing psychological skills, such as <span class="v c1" data-word="visualisation" data-level="c1">visualisation</span>, can also help decrease physiological responses to threat. Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future. This can help create a feeling of control over the stressful event. Recreating competitive pressure during training can also help athletes learn how to deal with stress. An example of this might be <span class="v b1" data-word="scoring" data-level="b1">scoring</span> athletes against their <span class="v b2" data-word="peers" data-level="b2">peers</span> to create a sense of <span class="v b2" data-word="competition" data-level="b2">competition</span>. This would increase the demands which players experience compared to a normal training session, while still allowing them to practise <span class="v b2" data-word="coping" data-level="b2">coping</span> with stress.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead>汽<th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+         </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 0</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.2rem; margin-bottom: 0.2rem;"><i class="fas fa-question-circle"></i> Vocabulary & Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= VOCABULARY DATABASE (same as previous but kept for completeness) =======================
+    const vocabulary = [
+        { w: "professional athlete", lvl: "b1", en: "a person who competes in sports for money", vn: "vận động viên chuyên nghiệp", syn: "sportsperson, competitor", ipa: "/prəˈfeʃ.ən.əl ˈæθ.liːt/" },
+        { w: "physical demands", lvl: "b2", en: "requirements of the body", vn: "yêu cầu thể chất", syn: "bodily requirements, exertion", ipa: "/ˈfɪz.ɪ.kəl dɪˈmɑːndz/" },
+        { w: "handle", lvl: "b1", en: "manage or cope with", vn: "xử lý, đối phó", syn: "manage, deal with", ipa: "/ˈhæn.dəl/" },
+        { w: "intense", lvl: "b2", en: "very strong or extreme", vn: "mãnh liệt", syn: "severe, extreme", ipa: "/ɪnˈtens/" },
+        { w: "psychological pressure", lvl: "b2", en: "mental stress", vn: "áp lực tâm lý", syn: "mental strain, emotional stress", ipa: "/ˌsaɪ.kəˈlɒdʒ.ɪ.kəl ˈpreʃ.ər/" },
+        { w: "competition", lvl: "b1", en: "event where people compete", vn: "cuộc thi, sự cạnh tranh", syn: "contest, rivalry", ipa: "/ˌkɒm.pəˈtɪʃ.ən/" },
+        { w: "withdrawal", lvl: "b2", en: "act of leaving or stopping participation", vn: "sự rút lui", syn: "retreat, pullout", ipa: "/wɪðˈdrɔː.əl/" },
+        { w: "tournament", lvl: "b1", en: "series of contests", vn: "giải đấu", syn: "competition, championship", ipa: "/ˈtʊə.nə.mənt/" },
+        { w: "regulating", lvl: "b2", en: "controlling or adjusting", vn: "điều chỉnh", syn: "controlling, managing", ipa: "/ˈreɡ.jə.leɪ.tɪŋ/" },
+        { w: "breathing", lvl: "b1", en: "process of taking air in and out", vn: "hơi thở", syn: "respiration", ipa: "/ˈbriː.ðɪŋ/" },
+        { w: "heart rate", lvl: "b1", en: "speed of heartbeat", vn: "nhịp tim", syn: "pulse", ipa: "/hɑːt reɪt/" },
+        { w: "attributed", lvl: "b2", en: "credited to a cause", vn: "quy cho, cho là do", syn: "ascribed, assigned", ipa: "/əˈtrɪb.juː.tɪd/" },
+        { w: "accumulation", lvl: "b2", en: "build-up over time", vn: "tích tụ", syn: "build-up, collection", ipa: "/əˌkjuː.mjəˈleɪ.ʃən/" },
+        { w: "buzz", lvl: "b1", en: "excitement or energy", vn: "sự phấn khích", syn: "excitement, thrill", ipa: "/bʌz/" },
+        { w: "performance stress", lvl: "b2", en: "anxiety related to performing", vn: "căng thẳng khi thi đấu", syn: "competitive pressure", ipa: "/pəˈfɔː.məns stres/" },
+        { w: "unavoidable", lvl: "b2", en: "cannot be avoided", vn: "không thể tránh", syn: "inevitable, inescapable", ipa: "/ˌʌn.əˈvɔɪ.də.bəl/" },
+        { w: "factors", lvl: "b2", en: "elements that influence", vn: "yếu tố", syn: "elements, causes", ipa: "/ˈfæk.təz/" },
+        { w: "dictate", lvl: "b2", en: "determine or control", vn: "quyết định", syn: "determine, command", ipa: "/dɪkˈteɪt/" },
+        { w: "respond", lvl: "b1", en: "react", vn: "phản ứng", syn: "react, reply", ipa: "/rɪˈspɒnd/" },
+        { w: "stressful", lvl: "b1", en: "causing mental tension", vn: "gây căng thẳng", syn: "demanding, taxing", ipa: "/ˈstres.fəl/" },
+        { w: "Typically", lvl: "b1", en: "usually, in most cases", vn: "thông thường", syn: "usually, generally", ipa: "/ˈtɪp.ɪ.kəl.i/" },
+        { w: "demands", lvl: "b2", en: "requirements or pressures", vn: "yêu cầu", syn: "requirements, pressures", ipa: "/dɪˈmɑːndz/" },
+        { w: "resources", lvl: "b2", en: "assets to cope", vn: "nguồn lực", syn: "assets, means", ipa: "/rɪˈzɔː.sɪz/" },
+        { w: "effort", lvl: "b2", en: "physical or mental exertion", vn: "nỗ lực", syn: "exertion, energy", ipa: "/ˈef.ət/" },
+        { w: "succeed", lvl: "b1", en: "achieve a goal", vn: "thành công", syn: "triumph, prevail", ipa: "/səkˈsiːd/" },
+        { w: "concerns", lvl: "b2", en: "worries", vn: "lo lắng", syn: "worries, anxieties", ipa: "/kənˈsɜːnz/" },
+        { w: "difficulty", lvl: "b1", en: "state of being hard", vn: "khó khăn", syn: "hardship, challenge", ipa: "/ˈdɪf.ɪ.kəl.ti/" },
+        { w: "potential dangers", lvl: "b2", en: "possible harms", vn: "nguy hiểm tiềm ẩn", syn: "risks, hazards", ipa: "/pəˈten.ʃəl ˈdeɪn.dʒəz/" },
+        { w: "injury", lvl: "b1", en: "physical harm", vn: "chấn thương", syn: "wound, hurt", ipa: "/ˈɪn.dʒər.i/" },
+        { w: "cope", lvl: "b2", en: "deal effectively", vn: "đối phó", syn: "manage, handle", ipa: "/kəʊp/" },
+        { w: "confidence", lvl: "b2", en: "belief in oneself", vn: "sự tự tin", syn: "self-assurance, certainty", ipa: "/ˈkɒn.fɪ.dəns/" },
+        { w: "control", lvl: "b2", en: "power to influence", vn: "kiểm soát", syn: "command, dominance", ipa: "/kənˈtrəʊl/" },
+        { w: "outcome", lvl: "b1", en: "result", vn: "kết quả", syn: "result, consequence", ipa: "/ˈaʊt.kʌm/" },
+        { w: "looking forward to", lvl: "b2", en: "anticipating with pleasure", vn: "mong đợi", syn: "anticipate, await", ipa: "phrase" },
+        { w: "circumstances", lvl: "b2", en: "conditions or facts affecting a situation", vn: "hoàn cảnh", syn: "conditions, situations", ipa: "/ˈsɜː.kəm.stɑːn.sɪz/" },
+        { w: "positively", lvl: "b1", en: "in a good way", vn: "tích cực", syn: "optimistically, favorably", ipa: "/ˈpɒz.ə.tɪv.li/" },
+        { w: "negatively", lvl: "b1", en: "in a harmful way", vn: "tiêu cực", syn: "adversely, pessimistically", ipa: "/ˈneɡ.ə.tɪv.li/" },
+        { w: "challenge state", lvl: "b2", en: "positive stress response", vn: "trạng thái thử thách", syn: "motivational state", ipa: "phrase" },
+        { w: "threat state", lvl: "b2", en: "negative stress response", vn: "trạng thái đe dọa", syn: "fear state", ipa: "phrase" },
+        { w: "research", lvl: "b2", en: "systematic investigation", vn: "nghiên cứu", syn: "study, analysis", ipa: "/rɪˈsɜːtʃ/" },
+        { w: "performance", lvl: "b1", en: "act of doing something", vn: "thành tích", syn: "execution, achievement", ipa: "/pəˈfɔː.məns/" },
+        { w: "opponent", lvl: "b1", en: "person you compete against", vn: "đối thủ", syn: "rival, adversary", ipa: "/əˈpəʊ.nənt/" },
+        { w: "tackle", lvl: "b2", en: "confront or deal with", vn: "giải quyết", syn: "confront, address", ipa: "/ˈtæk.əl/" },
+        { w: "adrenaline", lvl: "c1", en: "hormone that increases energy", vn: "adrenaline", syn: "epinephrine", ipa: "/əˈdren.əl.ɪn/" },
+        { w: "cortisol", lvl: "c1", en: "stress hormone", vn: "cortisol", syn: "hydrocortisone", ipa: "/ˈkɔː.tɪ.zɒl/" },
+        { w: "blood vessels", lvl: "b2", en: "tubes carrying blood", vn: "mạch máu", syn: "veins, arteries", ipa: "/blʌd ˈves.əlz/" },
+        { w: "delivered", lvl: "b1", en: "transported or supplied", vn: "được chuyển đến", syn: "transported, supplied", ipa: "/dɪˈlɪv.əd/" },
+        { w: "muscles", lvl: "b1", en: "body tissues that produce movement", vn: "cơ bắp", syn: "tissues, sinews", ipa: "/ˈmʌs.əlz/" },
+        { w: "consistently", lvl: "b2", en: "in a regular and unchanging way", vn: "một cách nhất quán", syn: "steadily, invariably", ipa: "/kənˈsɪs.tənt.li/" },
+        { w: "superior", lvl: "c1", en: "better than average", vn: "vượt trội", syn: "excellent, outstanding", ipa: "/suːˈpɪə.ri.ər/" },
+        { w: "inhibits", lvl: "c1", en: "restrains or prevents", vn: "ức chế", syn: "hinders, suppresses", ipa: "/ɪnˈhɪb.ɪts/" },
+        { w: "tighter", lvl: "b2", en: "more constricted", vn: "thắt chặt hơn", syn: "narrower, constricted", ipa: "/ˈtaɪ.tər/" },
+        { w: "blood pressure", lvl: "b2", en: "force of blood against artery walls", vn: "huyết áp", syn: "BP", ipa: "/blʌd ˈpreʃ.ər/" },
+        { w: "anxious", lvl: "b1", en: "worried or nervous", vn: "lo lắng", syn: "nervous, uneasy", ipa: "/ˈæŋk.ʃəs/" },
+        { w: "decisions", lvl: "b1", en: "choices made", vn: "quyết định", syn: "choices, conclusions", ipa: "/dɪˈsɪʒ.ənz/" },
+        { w: "serves", lvl: "b1", en: "actions of hitting the ball in tennis", vn: "cú giao bóng", syn: "deliveries, hits", ipa: "/sɜːvz/" },
+        { w: "anxiety", lvl: "b2", en: "feeling of worry", vn: "lo âu", syn: "nervousness, apprehension", ipa: "/æŋˈzaɪ.ə.ti/" },
+        { w: "That said", lvl: "b2", en: "however, nevertheless", vn: "tuy nhiên", syn: "however, nonetheless", ipa: "phrase" },
+        { w: "perspiration", lvl: "b2", en: "sweating", vn: "mồ hôi", syn: "sweat, diaphoresis", ipa: "/ˌpɜː.spɪˈreɪ.ʃən/" },
+        { w: "palpitations", lvl: "b2", en: "rapid heartbeats", vn: "tim đập nhanh", syn: "thumping, fluttering", ipa: "/ˌpæl.pɪˈteɪ.ʃənz/" },
+        { w: "tremors", lvl: "b2", en: "involuntary shaking", vn: "run rẩy", syn: "shakes, shivers", ipa: "/ˈtrem.əz/" },
+        { w: "shortness of breath", lvl: "b2", en: "difficulty breathing", vn: "khó thở", syn: "dyspnea", ipa: "phrase" },
+        { w: "headaches", lvl: "b1", en: "pain in the head", vn: "đau đầu", syn: "cephalalgia", ipa: "/ˈhed.eɪks/" },
+        { w: "nausea", lvl: "b2", en: "feeling of sickness", vn: "buồn nôn", syn: "queasiness", ipa: "/ˈnɔː.zi.ə/" },
+        { w: "stomach pains", lvl: "b2", en: "abdominal discomfort", vn: "đau dạ dày", syn: "bellyache", ipa: "phrase" },
+        { w: "weakness", lvl: "b1", en: "lack of strength", vn: "yếu đuối", syn: "feebleness, fragility", ipa: "/ˈwiːk.nəs/" },
+        { w: "desire", lvl: "b2", en: "strong wish", vn: "khao khát", syn: "urge, longing", ipa: "/dɪˈzaɪər/" },
+        { w: "escape", lvl: "b1", en: "get away from", vn: "trốn thoát", syn: "flee, run away", ipa: "/ɪˈskeɪp/" },
+        { w: "concentration", lvl: "b2", en: "focused attention", vn: "sự tập trung", syn: "focus, attention", ipa: "/ˌkɒn.sənˈtreɪ.ʃən/" },
+        { w: "self-control", lvl: "b2", en: "ability to control oneself", vn: "tự kiểm soát", syn: "restraint, discipline", ipa: "/ˌself.kənˈtrəʊl/" },
+        { w: "overthinking", lvl: "b2", en: "thinking too much", vn: "suy nghĩ quá mức", syn: "rumination", ipa: "/ˌəʊ.vəˈθɪŋ.kɪŋ/" },
+        { w: "intensity", lvl: "b2", en: "degree of strength", vn: "cường độ", syn: "strength, severity", ipa: "/ɪnˈten.sə.ti/" },
+        { w: "manifest", lvl: "c1", en: "show clearly", vn: "biểu hiện", syn: "display, exhibit", ipa: "/ˈmæn.ɪ.fest/" },
+        { w: "excitement", lvl: "b1", en: "state of being thrilled", vn: "hào hứng", syn: "enthusiasm, thrill", ipa: "/ɪkˈsaɪt.mənt/" },
+        { w: "nervousness", lvl: "b1", en: "state of being anxious", vn: "lo lắng", syn: "unease, jitteriness", ipa: "/ˈnɜː.vəs.nəs/" },
+        { w: "damaging", lvl: "b2", en: "causing harm", vn: "gây hại", syn: "harmful, detrimental", ipa: "/ˈdæm.ɪ.dʒɪŋ/" },
+        { w: "physical health", lvl: "b2", en: "body condition", vn: "sức khỏe thể chất", syn: "fitness, wellness", ipa: "phrase" },
+        { w: "mental health", lvl: "b2", en: "psychological well-being", vn: "sức khỏe tinh thần", syn: "emotional health", ipa: "phrase" },
+        { w: "heart disease", lvl: "b2", en: "illness of the heart", vn: "bệnh tim", syn: "cardiac disorder", ipa: "phrase" },
+        { w: "depression", lvl: "b2", en: "mental disorder with low mood", vn: "trầm cảm", syn: "melancholy, despair", ipa: "/dɪˈpreʃ.ən/" },
+        { w: "ensure", lvl: "b1", en: "make sure", vn: "đảm bảo", syn: "guarantee, assure", ipa: "/ɪnˈʃʊər/" },
+        { w: "promoted", lvl: "b1", en: "encouraged or advanced", vn: "thúc đẩy", syn: "fostered, encouraged", ipa: "/prəˈməʊ.tɪd/" },
+        { w: "language", lvl: "b1", en: "communication system", vn: "ngôn ngữ", syn: "speech, wording", ipa: "/ˈlæŋ.ɡwɪdʒ/" },
+        { w: "coaches", lvl: "b1", en: "trainers", vn: "huấn luyện viên", syn: "trainers, instructors", ipa: "/kəʊtʃ.ɪz/" },
+        { w: "parents", lvl: "b1", en: "mother and father", vn: "cha mẹ", syn: "guardians", ipa: "/ˈpeə.rənts/" },
+        { w: "psychologists", lvl: "b2", en: "mental health experts", vn: "nhà tâm lý học", syn: "therapists, counselors", ipa: "/saɪˈkɒl.ə.dʒɪsts/" },
+        { w: "physiological responses", lvl: "b2", en: "body's reactions", vn: "phản ứng sinh lý", syn: "bodily reactions", ipa: "phrase" },
+        { w: "visualisation", lvl: "c1", en: "forming mental images", vn: "hình dung", syn: "imagination, imagery", ipa: "/ˌvɪʒ.u.ə.laɪˈzeɪ.ʃən/" },
+        { w: "scoring", lvl: "b1", en: "gaining points in a game", vn: "ghi điểm", syn: "pointing, tallying", ipa: "/ˈskɔː.rɪŋ/" },
+        { w: "peers", lvl: "b2", en: "people of same age/status", vn: "bạn đồng trang lứa", syn: "equals, colleagues", ipa: "/pɪəz/" },
+        { w: "coping", lvl: "b2", en: "dealing with stress", vn: "đối phó", syn: "managing, handling", ipa: "/ˈkəʊ.pɪŋ/" }
+    ];
+
+    // Build vocab table
+    const tbody = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip logic (unchanged)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        } else {
+            return `<b>🔍 ${wordKey}</b><br>Meaning: (not found)`;
+        }
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ---------- QUIZ DATA ----------
+    const part1_def = [
+        { q: "What does 'withdrawal' mean?", correct: "Act of leaving or stopping participation", opts: ["Joining an event", "Act of leaving or stopping participation", "Celebrating victory", "Training harder"] },
+        { q: "What does 'accumulation' refer to?", correct: "Build-up over time", opts: ["Reduction", "Build-up over time", "Sudden change", "Minor addition"] },
+        { q: "What is 'psychological pressure'?", correct: "Mental stress", opts: ["Physical training", "Mental stress", "Financial burden", "Social support"] },
+        { q: "Define 'cope' in this context.", correct: "Deal effectively", opts: ["Avoid", "Deal effectively", "Complain", "Delay"] },
+        { q: "What is a 'threat state'?", correct: "Negative stress response", opts: ["Positive stress response", "Negative stress response", "Relaxed state", "Neutral emotion"] },
+        { q: "What does 'inhibit' mean?", correct: "Restrain or prevent", opts: ["Encourage", "Restrain or prevent", "Speed up", "Ignore"] },
+        { q: "What is 'visualisation'?", correct: "Forming mental images", opts: ["Physical exercise", "Forming mental images", "Group discussion", "Data analysis"] },
+        { q: "Define 'manifest' as used in the text.", correct: "Show clearly", opts: ["Hide", "Show clearly", "Change slowly", "Destroy"] },
+        { q: "What are 'peers'?", correct: "People of same age/status", opts: ["Teachers", "People of same age/status", "Younger children", "Foreigners"] },
+        { q: "What does 'overthinking' mean?", correct: "Thinking too much", opts: ["Quick decision", "Thinking too much", "Ignoring details", "Relaxed thinking"] }
+    ];
+    const part2_fill = [
+        { q: "Athletes face intense ___________ pressure during competition.", correct: "psychological", opts: ["physical", "psychological", "social", "financial"] },
+        { q: "Stress is the result of an exchange between demands and ___________.", correct: "resources", opts: ["results", "resources", "rewards", "rules"] },
+        { q: "A positive stress response is called a ___________ state.", correct: "challenge", opts: ["threat", "challenge", "neutral", "calm"] },
+        { q: "Cortisol ___________ the positive effect of adrenaline.", correct: "inhibits", opts: ["enhances", "inhibits", "ignores", "replicates"] },
+        { q: "Anxiety can cause heart ___________ and shortness of breath.", correct: "palpitations", opts: ["attacks", "palpitations", "diseases", "strokes"] },
+        { q: "Developing ___________ skills like visualisation helps athletes.", correct: "psychological", opts: ["physical", "psychological", "technical", "social"] },
+        { q: "Repeated anxiety can increase risk of heart disease and ___________.", correct: "depression", opts: ["diabetes", "depression", "obesity", "insomnia"] },
+        { q: "Athletes can ___________ their physiological responses as excitement.", correct: "see", opts: ["ignore", "see", "avoid", "doubt"] },
+        { q: "Scoring athletes against their ___________ creates competition.", correct: "peers", opts: ["coaches", "peers", "parents", "spectators"] },
+        { q: "The ___________ of excitement and buzz affected Raducanu's performance.", correct: "accumulation", opts: ["reduction", "accumulation", "absence", "direction"] }
+    ];
+    const matchingPairs = [
+        { word: "cope", definition: "deal with" }, { word: "anxiety", definition: "worry" }, { word: "demands", definition: "requirements" }, { word: "intensity", definition: "strength" }, { word: "tackle", definition: "confront" }, { word: "inhibit", definition: "restrain" }, { word: "manifest", definition: "display" }, { word: "overthinking", definition: "rumination" }, { word: "withdrawal", definition: "retreat" }, { word: "palpitations", definition: "rapid heartbeat" }
+    ];
+    const part4_phrases = [
+        { q: "What does 'shortness of breath' mean?", correct: "Difficulty breathing", opts: ["Fast breathing", "Difficulty breathing", "Deep breathing", "Stopped breathing"] },
+        { q: "What does 'from scratch' (not directly used but common) mean?", correct: "From the beginning", opts: ["From experience", "From the beginning", "From memory", "From research"] }
+    ];
+    let part1Items = part1_def.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part2Items = part2_fill.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part4Items = part4_phrases.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let matchingSelections = new Array(matchingPairs.length).fill("");
+    let matchingSubmitted = false, matchingScore = 0, mcqCorrect = 0;
+    let totalMCQs = part1_def.length + part2_fill.length + part4_phrases.length;
+    let totalPossible = totalMCQs + matchingPairs.length;
+    function formatVocabDetails(word) { 
+        const info = vocabulary.find(v => v.w.toLowerCase() === word.toLowerCase()) || { en: word, vn: "", syn: "—", ipa: "—" }; 
+        return `<div style="margin-top:6px; border-top:1px solid #e2e9f0; padding-top:4px;"><strong>📖 ${word}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`; 
+    }
+    function handleMCQ(item, selected, btn, card, expDiv) { if (item.answered) return; item.answered = true; const isCorrect = (selected === item.correct); if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; } else { btn.classList.add('wrong'); card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); }); } card.querySelectorAll('.opt').forEach(b => b.disabled = true); let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`; if (!isCorrect) { explanationHtml += `<div style="margin-top:8px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`; } expDiv.innerHTML = explanationHtml; expDiv.style.display = 'block'; updateTotalScore(); }
+    function renderQuiz() { 
+        const container = document.getElementById('quiz-container'); container.innerHTML = ''; 
+        function renderMCQSection(title, items, startNum) { 
+            const titleDiv = document.createElement('div'); titleDiv.className = 'section-title'; titleDiv.innerHTML = `<i class="fas fa-list-ul"></i> ${title}`; container.appendChild(titleDiv); 
+            items.forEach((item, idx) => { 
+                const card = document.createElement('div'); card.className = 'quiz-card'; 
+                const qP = document.createElement('p'); qP.style.fontWeight = "600"; qP.style.fontSize = "0.8rem"; qP.innerHTML = `<b>${startNum + idx}. ${item.q}</b>`; card.appendChild(qP); 
+                const optsDiv = document.createElement('div'); const expDiv = document.createElement('div'); expDiv.className = 'explanation'; 
+                item.opts.forEach(opt => { const btn = document.createElement('button'); btn.className = 'opt'; btn.innerText = opt; btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv); optsDiv.appendChild(btn); }); 
+                card.appendChild(optsDiv); card.appendChild(expDiv); container.appendChild(card); 
+            }); 
+        }
+        renderMCQSection("🧠 PART 1: Multiple Choice (Definition)", part1Items, 1);
+        renderMCQSection("✍️ PART 2: Fill in the Blank (MCQ)", part2Items, part1Items.length+1);
+        const matchTitle = document.createElement('div'); matchTitle.className = 'section-title'; matchTitle.innerHTML = `<i class="fas fa-puzzle-piece"></i> 🔗 PART 3: Matching (Synonyms/Definitions)`; container.appendChild(matchTitle);
+        const matchCard = document.createElement('div'); matchCard.className = 'quiz-card'; const grid = document.createElement('div'); grid.className = 'matching-grid';
+        const shuffledMatches = [...matchingPairs];
+        for (let i = shuffledMatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledMatches[i], shuffledMatches[j]] = [shuffledMatches[j], shuffledMatches[i]]; }
+        shuffledMatches.forEach((pair) => {
+            const originalIndex = matchingPairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row';
+            const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word'; wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select';
+            select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            matchingPairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (matchingSubmitted) select.disabled = true;
+            if (matchingSelections[originalIndex]) select.value = matchingSelections[originalIndex];
+            select.addEventListener('change', (e) => { if (!matchingSubmitted) matchingSelections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv); grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button'); submitBtn.innerText = matchingSubmitted ? "✔ Matching Completed" : "Submit Matching"; submitBtn.className = 'matching-submit';
+        if (matchingSubmitted) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (matchingSubmitted) return; matchingSubmitted = true; matchingScore = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select'); const selectedDef = select.value; const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = matchingPairs.find(p => p.word === wordSpan); const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = vocabulary.find(v => v.w.toLowerCase() === originalPair.word) || { en: originalPair.word, vn: "", syn: "—", ipa: "—" };
+                if (selectedDef === originalPair.definition) { matchingScore++; detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                else { detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true; updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn); container.appendChild(matchCard);
+        renderMCQSection("🧩 PART 4: Phrase & Usage", part4Items, part1Items.length+part2Items.length+1);
+        updateTotalScore();
+    }
+    function updateTotalScore() { const totalMatchScore = matchingSubmitted ? matchingScore : 0; const totalCorrect = mcqCorrect + totalMatchScore; document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`; }
+    function resetFullQuiz() { part1Items.forEach(i => i.answered = false); part2Items.forEach(i => i.answered = false); part4Items.forEach(i => i.answered = false); mcqCorrect = 0; matchingSelections.fill(""); matchingSubmitted = false; matchingScore = 0; renderQuiz(); }
+    renderQuiz(); document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
